@@ -24,7 +24,7 @@ const datasetUuids = parseUuids(usesLegacyPath
     ? window.location.hash.slice(1)
     : pathname.match(DATASET_PATH)?.[1]);
 
-// Old bookmarks still load the same layers. Replace the URL before the viewer initializes.
+// Old bookmarks still load the same layers. Replace the URL before analytics initializes.
 if (usesLegacyPath && datasetUuids.length) {
     window.history.replaceState(window.history.state, '', viewerPath(langcode, datasetUuids) + search);
 }
@@ -67,9 +67,10 @@ function renderDatasetLink(uuid) {
             ul.appendChild(li);
 
             // generate a page view event in GA4
+            const pagePath = viewerPath(langcode, [uuid]);
             gtag('event', 'page_view', {
-                page_location: `${window.location.origin}${window.location.pathname}#${uuid}`,
-                page_path: `${window.location.pathname}#${uuid}`,
+                page_location: `${window.location.origin}${pagePath}`,
+                page_path: pagePath,
                 page_title: document.title + '-' + link.textContent.trim()
             });
 
